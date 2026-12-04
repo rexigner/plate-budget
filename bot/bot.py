@@ -52,7 +52,7 @@ async def help_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
 async def menu(update: Update, context: ContextTypes.DEFAULT_TYPE):
     """Handle /menu command - open mini app"""
     keyboard = [
-        [InlineKeyboardButton("🍽️ Open Plate & Budget", web_app={"url": "https://your-github-pages-url.github.io/startupRexus/index.html"})]
+        [InlineKeyboardButton("🍽️ Open Plate & Budget", web_app={"url": "https://rexigner.github.io/plate-budget/index.html"})]
     ]
     reply_markup = InlineKeyboardMarkup(keyboard)
     await update.message.reply_text(
