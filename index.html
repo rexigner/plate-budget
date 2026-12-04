@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Plate & Budget</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Language toggle in header -->
+    <section id="screen-budget" class="screen active">
+      <div class="header">
+        <div class="lang-toggle" onclick="toggleLang()">🇷🇺/🇬🇧</div>
+        <h1 id="title-app">Plate &amp; Budget</h1>
+        <div class="status-indicator"></div>
+      </div>
+      <div class="content">
+        <div class="hero">
+          <div class="budget-label" id="lbl-budget">Weekly Budget</div>
+          <div class="budget-display">
+            <span class="currency">Br</span>
+            <span class="budget-value" id="budgetValue">60</span>
+          </div>
+          <div class="currency-label" id="lbl-currency">Belarusian Rubles</div>
+        </div>
+        <input type="range" id="budgetSlider" min="20" max="300" step="5" value="60" />
+        <div class="budget-ticks">
+          <span>20</span><span>60</span><span>120</span><span>180</span><span>240</span><span>300</span>
+        </div>
+        <div class="people-selector">
+          <label id="lbl-people">People</label>
+          <div class="people-buttons">
+            <button class="people-btn active" data-people="2">2</button>
+            <button class="people-btn" data-people="3">3</button>
+            <button class="people-btn" data-people="4">4</button>
+            <button class="people-btn" data-people="5+">5+</button>
+          </div>
+        </div>
+        <div class="days-selector">
+          <label id="lbl-days">Days to Plan</label>
+          <div class="days-buttons">
+            <button class="days-btn" data-days="3">3 days</button>
+            <button class="days-btn active" data-days="5">5 days</button>
+            <button class="days-btn" data-days="7">7 days</button>
+          </div>
+        </div>
+        <button class="btn-primary" id="btn-next-budget" onclick="nextScreen('screen-exclusions')">Next</button>
+      </div>
+    </section>
+
+    <!-- Screen 2: Exclusions -->
+    <section id="screen-exclusions" class="screen">
+      <div class="header">
+        <div class="back-btn" onclick="goBack()">&larr;</div>
+        <h1 id="title-exclusions">Exclusions</h1>
+        <div class="progress-badge">2/3</div>
+      </div>
+      <div class="content">
+        <p class="screen-subtitle" id="subtitle-exclusions">What should we avoid?</p>
+        <div class="exclusion-grid">
+          <button class="exclusion-btn" data-exclusion="gluten" onclick="toggleExclusion(this, 'gluten')">
+            <span class="icon">🌾</span><span class="label">Gluten</span>
+          </button>
+          <button class="exclusion-btn" data-exclusion="lactose" onclick="toggleExclusion(this, 'lactose')">
+            <span class="icon">🥛</span><span class="label">Lactose</span>
+          </button>
+          <button class="exclusion-btn" data-exclusion="eggs" onclick="toggleExclusion(this, 'eggs')">
+            <span class="icon">🥚</span><span class="label">Eggs</span>
+          </button>
+          <button class="exclusion-btn" data-exclusion="nuts" onclick="toggleExclusion(this, 'nuts')">
+            <span class="icon">🥜</span><span class="label">Nuts</span>
+          </button>
+          <button class="exclusion-btn" data-exclusion="fish" onclick="toggleExclusion(this, 'fish')">
+            <span class="icon">🐟</span><span class="label">Fish</span>
+          </button>
+          <button class="exclusion-btn" data-exclusion="pork" onclick="toggleExclusion(this, 'pork')">
+            <span class="icon">🐷</span><span class="label">Pork</span>
+          </button>
+          <button class="exclusion-btn" data-exclusion="mushrooms" onclick="toggleExclusion(this, 'mushrooms')">
+            <span class="icon">🍄</span><span class="label">Mushrooms</span>
+          </button>
+          <button class="exclusion-btn" data-exclusion="vegetarian" onclick="toggleExclusion(this, 'vegetarian')">
+            <span class="icon">🥗</span><span class="label">Vegetarian</span>
+          </button>
+          <button class="exclusion-btn" data-exclusion="halal" onclick="toggleExclusion(this, 'halal')">
+            <span class="icon">🕌</span><span class="label">Halal</span>
+          </button>
+        </div>
+        <div class="exclusion-note">
+          <p><strong>⚠️ Important:</strong> <span id="note-allergy">Allergy filters are based on listed ingredients only. Always check the product label before consuming.</span></p>
+        </div>
+        <button class="btn-primary" id="btn-next-exclusions" onclick="nextScreen('screen-plan')">Generate Plan</button>
+      </div>
+    </section>
+
+    <!-- Screen 3: Plan -->
+    <section id="screen-plan" class="screen">
+      <div class="header">
+        <div class="back-btn" onclick="goBack()">&larr;</div>
+        <h1 id="title-plan">Your Plan</h1>
+        <div class="progress-badge">3/3</div>
+      </div>
+      <div class="content">
+        <div class="budget-bar">
+          <div class="budget-fill" id="budgetFill"></div>
+          <div class="budget-text">
+            <span id="spentAmount">0</span> <span class="currency">Br</span> of <span id="totalBudget">60</span> <span class="currency">Br</span>
+          </div>
+        </div>
+        <div class="plan-days" id="planDays"></div>
+        <div class="shopping-list">
+          <h2 id="lbl-shopping">Shopping List</h2>
+          <div class="shopping-items" id="shoppingItems"></div>
+        </div>
+        <div class="send-section">
+          <button class="btn-send" id="btn-send" onclick="sendToShopper()">
+            <span class="icon">📤</span><span class="text">Send to Shopper</span>
+          </button>
+        </div>
+        <div class="disclaimer">
+          <p id="note-prices">Prices are placeholder estimates in BYN. Real prices from stores are the next step.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
